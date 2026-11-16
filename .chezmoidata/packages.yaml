@@ -1,6 +1,6 @@
 packages:
   common:
-    brews: [tree]
+    brews: [atuin, bat, fd, go, lsd, ripgrep, tmux, tree, yq]
   personal:
     brews: [iperf3]
   work:

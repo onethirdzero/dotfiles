@@ -111,31 +111,6 @@ if ! command -v fzf >/dev/null; then
     ~/.fzf/install
 fi
 
-# Ensure bat.
-if ! command -v bat >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install bat
-{{- else if (hasKey .chezmoi.osRelease "name") }}
-{{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
-    sudo apt install bat
-    bat_symlink_dest="/usr/local/bin/bat"
-    sudo rm $bat_symlink_dest
-    sudo ln -s $(which batcat) $bat_symlink_dest
-{{- end }}
-{{- end }}
-fi
-
-# Ensure lsd.
-if ! command -v lsd >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install lsd
-{{- else if (hasKey .chezmoi.osRelease "name") }}
-{{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
-    sudo apt install lsd
-{{- end }}
-{{- end }}
-fi
-
 # Ensure delta.
 if ! command -v delta >/dev/null; then
 {{- if eq .chezmoi.os "darwin" }}
@@ -144,31 +119,6 @@ if ! command -v delta >/dev/null; then
 {{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
 	curl -sJLO https://github.com/dandavison/delta/releases/download/0.13.0/git-delta_0.13.0_amd64.deb
 	dpkg -i git-delta_0.13.0_amd64.deb
-{{- end }}
-{{- end }}
-fi
-
-# Ensure fd.
-if ! command -v fd >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install fd
-{{- else if (hasKey .chezmoi.osRelease "name") }}
-{{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
-    sudo apt install fd-find
-    fd_symlink_dest="/usr/local/bin/fd"
-    sudo rm $fd_symlink_dest
-    sudo ln -s $(which fdfind) $fd_symlink_dest
-{{- end }}
-{{- end }}
-fi
-
-# Ensure tmux.
-if ! command -v tmux >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install tmux
-{{- else if (hasKey .chezmoi.osRelease "name") }}
-{{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
-    sudo apt install tmux
 {{- end }}
 {{- end }}
 fi
@@ -192,17 +142,6 @@ if ! command -v docker >/dev/null; then
 {{- end }}
 fi
 
-# Ensure go.
-if ! command -v go >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install go
-{{- else if (hasKey .chezmoi.osRelease "name") }}
-{{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
-    sudo apt install golang-go
-{{- end }}
-{{- end }}
-fi
-
 # Ensure Visual Studio Code.
 {{- if eq .chezmoi.os "darwin" }}
 if ! brew list --cask visual-studio-code &>/dev/null; then
@@ -213,17 +152,6 @@ fi
 	sudo apt install code
 {{- end }}
 {{- end }}
-
-# Ensure tree.
-if ! command -v tree >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install tree
-{{- else if (hasKey .chezmoi.osRelease "name") }}
-{{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
-    sudo apt install tree
-{{- end }}
-{{- end }}
-fi
 
 # Ensure wireshark.
 if ! command -v wireshark >/dev/null; then
@@ -254,17 +182,6 @@ if ! command -v jqp >/dev/null; then
 {{- else if (hasKey .chezmoi.osRelease "name") }}
 {{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
     sudo apt install jqp
-{{- end }}
-{{- end }}
-fi
-
-# Ensure yq.
-if ! command -v yq >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install yq
-{{- else if (hasKey .chezmoi.osRelease "name") }}
-{{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
-    sudo apt install yq
 {{- end }}
 {{- end }}
 fi
@@ -385,39 +302,6 @@ if ! command -v tldr >/dev/null; then
 {{- else if (hasKey .chezmoi.osRelease "name") }}
 {{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
 	go install github.com/isacikgoz/tldr/cmd/tldr@latest
-{{- end }}
-{{- end }}
-fi
-
-# Ensure atuin.
-if ! command -v atuin >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install atuin
-{{- else if (hasKey .chezmoi.osRelease "name") }}
-{{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
-    # Adapted from: https://raw.githubusercontent.com/atuinsh/atuin/main/install.sh
-    latest_release=$(curl -L -s -H 'Accept: application/json' https://github.com/atuinsh/atuin/releases/latest)
-    latest_release=$(echo "$latest_release" | sed -e 's/.*"tag_name":"\([^"]*\)".*/\1/')
-	artifact_url="https://github.com/atuinsh/atuin/releases/download/$latest_version/atuin_${latest_version//v/}_amd64.deb"
-	temp_deb="$(mktemp)".deb &&
-	curl -Lo "$temp_deb" "$artifact_url"
-	if command -v sudo &> /dev/null; then
-		sudo apt install "$temp_deb"
-	else
-		su -l -c "apt install '$temp_deb'"
-	fi
-	rm -f "$temp_deb"
-{{- end }}
-{{- end }}
-fi
-
-# Ensure ripgrep.
-if ! command -v rg >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install ripgrep
-{{- else if (hasKey .chezmoi.osRelease "name") }}
-{{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
-    sudo apt-get install ripgrep
 {{- end }}
 {{- end }}
 fi
