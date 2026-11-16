@@ -6,9 +6,15 @@
 
 set -euo pipefail
 
-# By default, brew install upgrades a package that is installed but outdated.
-# This setting stops that, so a list change does not upgrade other packages.
-export HOMEBREW_NO_INSTALL_UPGRADE=1
+# brew install upgrades a package that is installed but outdated.
+# Install only the packages that are missing, so a list change does not upgrade the others.
+brew_install_missing() {
+    for package in "$@"; do
+        if ! brew list --formula "${package}" >/dev/null 2>&1; then
+            brew install "${package}"
+        fi
+    done
+}
 
 {{ $groups := list "common" -}}
 {{- if .isPersonalMachine }}{{ $groups = append $groups "personal" }}{{ end -}}
@@ -18,7 +24,7 @@ echo "Installing package groups: {{ $groups | join ", " }}"
 {{- $brews := (index $.packages $group).brews }}
 {{- if $brews }}
 echo "  {{ $group }}: {{ $brews | join " " }}"
-brew install {{ $brews | join " " }}
+brew_install_missing {{ $brews | join " " }}
 {{- end }}
 {{- end }}
 {{- end }}
