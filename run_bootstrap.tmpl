@@ -50,30 +50,9 @@ if ! command -v nvim >/dev/null; then
 fi
 
 {{- if eq .chezmoi.os "darwin" }}
-# Ensure Inconsolate Nerd Font on Mac OS.
-if ! brew list font-inconsolata-nerd-font >/dev/null; then
-    brew install --cask font-inconsolata-nerd-font
-fi
-{{- end }}
-
-{{- if eq .chezmoi.os "darwin" }}
-# Ensure Ghostty on Mac OS.
-if ! brew list --cask ghostty &>/dev/null; then
-    brew install --cask ghostty
-fi
-{{- end }}
-
-{{- if eq .chezmoi.os "darwin" }}
 # Ensure Scroll Reverser on Mac OS.
 if ! brew list --cask scroll-reverser &>/dev/null; then
     brew install --cask scroll-reverser
-fi
-{{- end }}
-
-{{- if eq .chezmoi.os "darwin" }}
-# Ensure Rectangle on Mac OS.
-if ! brew list --cask rectangle &>/dev/null; then
-    brew install --cask rectangle
 fi
 {{- end }}
 
@@ -130,28 +109,6 @@ if ! command -v motivate >/dev/null; then
 	sudo ./install.sh
 	cd -
 fi
-
-# Ensure docker.
-if ! command -v docker >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install --cask docker
-{{- else if (hasKey .chezmoi.osRelease "name") }}
-{{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
-    sudo apt install -y docker-ce docker-ce-cli containerd.io
-{{- end }}
-{{- end }}
-fi
-
-# Ensure Visual Studio Code.
-{{- if eq .chezmoi.os "darwin" }}
-if ! brew list --cask visual-studio-code &>/dev/null; then
-	brew install --cask visual-studio-code
-fi
-{{- else if (hasKey .chezmoi.osRelease "name") }}
-{{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
-	sudo apt install code
-{{- end }}
-{{- end }}
 
 # Ensure wireshark.
 if ! command -v wireshark >/dev/null; then
@@ -260,13 +217,6 @@ fi
 # Ensure iproute2mac on Mac OS.
 if ! command -v ip >/dev/null; then
     brew install iproute2mac
-fi
-{{- end }}
-
-{{- if eq .chezmoi.os "darwin" }}
-# Ensure Rectangle on Mac OS.
-if ! brew list --cask rectangle &>/dev/null; then
-    brew install --cask rectangle
 fi
 {{- end }}
 

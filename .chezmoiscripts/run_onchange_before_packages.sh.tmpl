@@ -16,15 +16,28 @@ brew_install_missing() {
     done
 }
 
+brew_install_missing_casks() {
+    for cask in "$@"; do
+        if ! brew list --cask "${cask}" >/dev/null 2>&1; then
+            brew install --cask "${cask}"
+        fi
+    done
+}
+
 {{ $groups := list "common" -}}
 {{- if .isPersonalMachine }}{{ $groups = append $groups "personal" }}{{ end -}}
 {{- if .enableWorkDotfiles }}{{ $groups = append $groups "work" }}{{ end -}}
 echo "Installing package groups: {{ $groups | join ", " }}"
 {{ range $group := $groups }}
-{{- $brews := (index $.packages $group).brews }}
+{{- $brews := index (index $.packages $group) "brews" }}
+{{- $casks := index (index $.packages $group) "casks" }}
 {{- if $brews }}
-echo "  {{ $group }}: {{ $brews | join " " }}"
+echo "  {{ $group }} brews: {{ $brews | join " " }}"
 brew_install_missing {{ $brews | join " " }}
+{{- end }}
+{{- if $casks }}
+echo "  {{ $group }} casks: {{ $casks | join " " }}"
+brew_install_missing_casks {{ $casks | join " " }}
 {{- end }}
 {{- end }}
 {{- end }}

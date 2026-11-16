@@ -1,6 +1,7 @@
 packages:
   common:
     brews: [atuin, bat, fd, go, lsd, ripgrep, tmux, tree, yq]
+    casks: [docker, font-inconsolata-nerd-font, ghostty, rectangle, visual-studio-code]
   personal:
     brews: [iperf3]
   work:
