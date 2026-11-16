@@ -164,17 +164,6 @@ if ! command -v wireshark >/dev/null; then
 {{- end }}
 fi
 
-# Ensure jq.
-if ! command -v jq >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install jq
-{{- else if (hasKey .chezmoi.osRelease "name") }}
-{{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
-    sudo apt install jq
-{{- end }}
-{{- end }}
-fi
-
 # Ensure jqp.
 if ! command -v jqp >/dev/null; then
 {{- if eq .chezmoi.os "darwin" }}
