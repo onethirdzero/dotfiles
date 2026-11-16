@@ -1,8 +1,9 @@
 packages:
   common:
-    brews: [atuin, bat, fd, go, lsd, ripgrep, tmux, tree, yq]
-    casks: [docker, font-inconsolata-nerd-font, ghostty, rectangle, visual-studio-code]
+    brews: [atuin, bat, fd, fswatch, git-delta, go, imagemagick, ipcalc, lazygit, lsd, neovim, opencode, ripgrep, shellcheck, tmux, tree, uv, yazi, yq]
+    casks: [brave-browser, docker, font-inconsolata-nerd-font, ghostty, hiddenbar, maccy, rectangle, scroll-reverser, spotify, visual-studio-code]
   personal:
-    brews: [iperf3]
+    brews: [dive, iperf3, iproute2mac, openjdk@11, rust]
   work:
-    brews: [helm]
+    brews: [awscli, gh, helm, herdr, kind, kubectx, protobuf]
+    casks: [claude-code, codex, cursor, cursor-cli]

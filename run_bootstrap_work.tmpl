@@ -22,98 +22,12 @@ fi
 {{- end }}
 {{- end }}
 
-# Ensure kubectl.
-if ! command -v kubectl >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install kubectl
-{{- else if (hasKey .chezmoi.osRelease "name") }}
-{{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
-    sudo apt install -y kubectl
-{{- end }}
-{{- end }}
-fi
-
-# Ensure kubectx.
-if ! command -v kubectx >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install kubectx
-{{- else if (hasKey .chezmoi.osRelease "name") }}
-{{- if (eq .chezmoi.osRelease.name "Ubuntu") }}
-	sudo apt install -y kubectx
-{{- end }}
-{{- end }}
-fi
-
-# Ensure kind.
-if ! command -v kind >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install kind
-{{- end }}
-fi
-
-# Ensure AWS CLI.
-if ! command -v aws >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install awscli
-{{- end }}
-fi
-
-# Ensure Protobuf compiler.
-if ! command -v protoc >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install protobuf
-{{- end }}
-fi
-
-# Ensure Helm.
-if ! command -v helm >/dev/null; then
-{{- if eq .chezmoi.os "darwin" }}
-    brew install helm
-{{- end }}
-fi
-
-{{ if eq .chezmoi.os "darwin" }}
-# Ensure Github CLI, for coding agents.
-if ! brew list gh &>/dev/null; then
-    brew install -y gh
-fi
-{{- end }}
-
-{{ if eq .chezmoi.os "darwin" }}
-# Ensure Cursor.
-if ! brew list --cask cursor &>/dev/null; then
-    brew install -y --cask cursor
-	brew install --cask cursor-cli
-fi
-{{- end }}
-
-{{ if eq .chezmoi.os "darwin" }}
-# Ensure OpenAI Codex.
-if ! brew list --cask codex &>/dev/null; then
-    brew install -y --cask codex
-fi
-{{- end }}
-
-{{- if eq .chezmoi.os "darwin" }}
-# Ensure Claude Code.
-if ! brew list --cask claude-code &>/dev/null; then
-    brew install -y --cask claude-code
-fi
-{{- end }}
-
 {{- if eq .chezmoi.os "darwin" }}
 # Ensure roborev.
 if ! brew list roborev  &>/dev/null; then
 	brew trust --formula kenn-io/tap/roborev
 	brew tap kenn-io/tap
 	brew install roborev
-fi
-{{- end }}
-
-{{- if eq .chezmoi.os "darwin" }}
-# Ensure herdr.
-if ! brew list herdr  &>/dev/null; then
-	brew install herdr
 fi
 {{- end }}
 
