@@ -6,6 +6,10 @@
 
 set -euo pipefail
 
+# By default, brew install upgrades a package that is installed but outdated.
+# This setting stops that, so a list change does not upgrade other packages.
+export HOMEBREW_NO_INSTALL_UPGRADE=1
+
 {{ $groups := list "common" -}}
 {{- if .isPersonalMachine }}{{ $groups = append $groups "personal" }}{{ end -}}
 {{- if .enableWorkDotfiles }}{{ $groups = append $groups "work" }}{{ end -}}
