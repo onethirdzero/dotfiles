@@ -1,0 +1,20 @@
+{{- if not (hasKey . "isPersonalMachine") -}}
+{{- fail "chezmoi data 'isPersonalMachine' is missing. Run 'chezmoi init' to set it." -}}
+{{- end -}}
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+
+set -euo pipefail
+
+{{ $groups := list "common" -}}
+{{- if .isPersonalMachine }}{{ $groups = append $groups "personal" }}{{ end -}}
+{{- if .enableWorkDotfiles }}{{ $groups = append $groups "work" }}{{ end -}}
+echo "Installing package groups: {{ $groups | join ", " }}"
+{{ range $group := $groups }}
+{{- $brews := (index $.packages $group).brews }}
+{{- if $brews }}
+echo "  {{ $group }}: {{ $brews | join " " }}"
+brew install {{ $brews | join " " }}
+{{- end }}
+{{- end }}
+{{- end }}

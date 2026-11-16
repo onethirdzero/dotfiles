@@ -1,0 +1,7 @@
+packages:
+  common:
+    brews: [tree]
+  personal:
+    brews: [iperf3]
+  work:
+    brews: [helm]
