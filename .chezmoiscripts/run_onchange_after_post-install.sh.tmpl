@@ -1,0 +1,91 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+
+set -euo pipefail
+
+# Ensure GNU tools on Mac OS.
+# https://apple.stackexchange.com/a/284381
+if ! brew list gnu-tar &>/dev/null; then
+    # https://gist.github.com/skyzyx/3438280b18e4f7c490db8a2a2ca0b9da
+    brew install autoconf bash binutils coreutils diffutils ed findutils flex gawk \
+        gnu-indent gnu-sed gnu-tar gnu-which gpatch grep gzip less m4 make \
+        watch wdiff wget zip
+
+    BREW_BIN="/usr/local/bin/brew"
+    if [ -f "/opt/homebrew/bin/brew" ]; then
+        BREW_BIN="/opt/homebrew/bin/brew"
+    fi
+
+    if type "${BREW_BIN}" &> /dev/null; then
+        export BREW_PREFIX="$("${BREW_BIN}" --prefix)"
+        for bindir in "${BREW_PREFIX}/opt/"*"/libexec/gnubin"; do export PATH=$bindir:$PATH; done
+        for bindir in "${BREW_PREFIX}/opt/"*"/bin"; do export PATH=$bindir:$PATH; done
+        for mandir in "${BREW_PREFIX}/opt/"*"/libexec/gnuman"; do export MANPATH=$mandir:$MANPATH; done
+        for mandir in "${BREW_PREFIX}/opt/"*"/share/man/man1"; do export MANPATH=$mandir:$MANPATH; done
+    fi
+fi
+
+# Ensure fzf.
+if ! command -v fzf >/dev/null; then
+    git clone --depth 1 https://github.com/junegunn/fzf.git ~/.fzf
+    ~/.fzf/install
+fi
+
+# Ensure motivate.
+if ! command -v motivate >/dev/null; then
+    git clone https://github.com/mubaris/motivate.git "${HOME}/dev/motivate"
+    cd "${HOME}/dev/motivate/motivate"
+    sudo ./install.sh
+    cd -
+fi
+
+# Ensure BetterAudio.
+if ! brew list --cask rokartur/betteraudio/betteraudio &>/dev/null; then
+    brew install --cask rokartur/betteraudio/betteraudio
+fi
+
+# Ensure tldr.
+if ! command -v tldr >/dev/null; then
+    brew install isacikgoz/taps/tldr
+fi
+
+# Ensure zgen.
+if [ ! -d "${HOME}/.zgen" ]; then
+    git clone https://github.com/tarjoilija/zgen.git "${HOME}/.zgen"
+    source "${HOME}/.zgen/zgen.zsh"
+fi
+
+# Ensure Node Version Manager (nvm).
+if [[ ! -d ~/.nvm ]]; then
+    curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | PROFILE=/dev/null bash
+fi
+
+# Ensure Mermaid CLI (mmdc), for rendering Mermaid diagrams in Neovim.
+# Needs Node, which comes from nvm above.
+export NVM_DIR="${HOME}/.nvm"
+[[ -s "${NVM_DIR}/nvm.sh" ]] && source "${NVM_DIR}/nvm.sh"
+if ! command -v mmdc >/dev/null && command -v npm >/dev/null; then
+    npm install -g @mermaid-js/mermaid-cli
+fi
+{{- if .enableWorkDotfiles }}
+{{- if not (eq .extraWorkDotfilesRepoPath "") }}
+
+if [[ {{ .extraWorkDotfilesRepoPath }} == *.git ]]; then
+    WORK_DOTFILES_DEST="${HOME}/dotfiles"
+
+    if [[ ! -d $WORK_DOTFILES_DEST ]]; then
+        git clone {{ .extraWorkDotfilesRepoPath }} $WORK_DOTFILES_DEST
+    fi
+else
+    WORK_DOTFILES_DEST="{{ .extraWorkDotfilesRepoPath }}"
+fi
+{{- end }}
+
+# Ensure roborev.
+if ! brew list roborev &>/dev/null; then
+    brew trust --formula kenn-io/tap/roborev
+    brew tap kenn-io/tap
+    brew install roborev
+fi
+{{- end }}
+{{- end }}
