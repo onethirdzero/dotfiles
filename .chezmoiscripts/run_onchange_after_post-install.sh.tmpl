@@ -20,8 +20,8 @@ if ! brew list gnu-tar &>/dev/null; then
         export BREW_PREFIX="$("${BREW_BIN}" --prefix)"
         for bindir in "${BREW_PREFIX}/opt/"*"/libexec/gnubin"; do export PATH=$bindir:$PATH; done
         for bindir in "${BREW_PREFIX}/opt/"*"/bin"; do export PATH=$bindir:$PATH; done
-        for mandir in "${BREW_PREFIX}/opt/"*"/libexec/gnuman"; do export MANPATH=$mandir:$MANPATH; done
-        for mandir in "${BREW_PREFIX}/opt/"*"/share/man/man1"; do export MANPATH=$mandir:$MANPATH; done
+        for mandir in "${BREW_PREFIX}/opt/"*"/libexec/gnuman"; do export MANPATH=$mandir:${MANPATH:-}; done
+        for mandir in "${BREW_PREFIX}/opt/"*"/share/man/man1"; do export MANPATH=$mandir:${MANPATH:-}; done
     fi
 fi
 
@@ -70,14 +70,15 @@ fi
 {{- if .enableWorkDotfiles }}
 {{- if not (eq .extraWorkDotfilesRepoPath "") }}
 
-if [[ {{ .extraWorkDotfilesRepoPath }} == *.git ]]; then
+WORK_DOTFILES_REPO={{ .extraWorkDotfilesRepoPath | quote }}
+if [[ "${WORK_DOTFILES_REPO}" == *.git ]]; then
     WORK_DOTFILES_DEST="${HOME}/dotfiles"
 
-    if [[ ! -d $WORK_DOTFILES_DEST ]]; then
-        git clone {{ .extraWorkDotfilesRepoPath }} $WORK_DOTFILES_DEST
+    if [[ ! -d "${WORK_DOTFILES_DEST}" ]]; then
+        git clone "${WORK_DOTFILES_REPO}" "${WORK_DOTFILES_DEST}"
     fi
 else
-    WORK_DOTFILES_DEST="{{ .extraWorkDotfilesRepoPath }}"
+    WORK_DOTFILES_DEST="${WORK_DOTFILES_REPO}"
 fi
 {{- end }}
 
