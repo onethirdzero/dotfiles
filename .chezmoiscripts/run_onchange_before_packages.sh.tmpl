@@ -18,7 +18,7 @@ brew_install_missing() {
 
 brew_install_missing_casks() {
     for cask in "$@"; do
-        if ! brew list --cask "${cask}" >/dev/null 2>&1; then
+        if ! brew list --cask "${cask##*/}" >/dev/null 2>&1; then
             brew install --cask "${cask}"
         fi
     done
