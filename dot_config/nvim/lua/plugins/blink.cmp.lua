@@ -2,7 +2,11 @@ return {
   {
     "saghen/blink.cmp",
     opts = {
+      keymap = {
+        ["<C-n>"] = { "show", "select_next", "fallback" },
+      },
       completion = {
+        menu = { auto_show = false },
         list = {
           max_items = 30,
         },
