@@ -94,6 +94,15 @@ Never push a branch to remote without an explicit approval/request from a human.
 If a Git push affects a corresponding PR, the PR description should be updated. Remember to use simple language and keep
 it as short and readable as possible.
 
+To add images to a PR description, use `gh pr edit --attach <file>`.
+
+## Making dashboard changes
+
+Since dashboards need to be reviewed visually by humans, ensure that there are screenshots of the changes. Each
+screenshot should contain a before and after view.
+
+If the change is pushed as a PR, attach the screenshots to the PR description.
+
 ## Stacked PRs
 
 If a PR is stacked against another PR, or is being stacked against, make sure both PR descriptions call out the merge order. Follow this style:
