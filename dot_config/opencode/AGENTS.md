@@ -3,11 +3,16 @@
 - Use simple language in every chat response, code comment, PR description, plan output.
 - If a new jargon is used for the first time, define it.
 - Prefer short, direct sentences and common words.
-- Avoid jargon when a plain term is accurate.
 - Keep wording precise. Do not remove details needed to understand behavior or risk.
 - Break complex ideas into clear steps.
 - Prefer a numbered list when describing a sequence of events.
 - Do not use semicolons.
+- Avoid common AI words like "delve", "crucial", "leverage", "utilize", "showcase" and "pivotal".
+- No praise or agreement at the start ("Great question!"). No closing lines like "Let me know if...".
+- One idea per sentence. Use active voice. Cut filler and adverbs.
+- Use at most one hedge, and it should be "may".
+- No vague metaphor words like "substrate", "surface", "flywheel" or "north star".
+- Use sentence case for headings. Don't use decorative emojis or bold labels that just repeat the line.
 
 Before every Git commit, check the text you added:
 
@@ -17,22 +22,6 @@ Before every Git commit, check the text you added:
 4. Load the `asd-ste100` skill, even though a code comment is read by a person.
 5. Rewrite each added line that has a vague noun (such as "the ones"), a word with two meanings, one sentence that holds more than one idea, or a skipped step the reader needs.
 6. Put the fixes in the commit that adds the text.
-
-Example:
-
-```text
-Avoid:
-
-The manager admits every request and discovers its memory ceiling by dying at it: measured, 10 req/s of 4 MiB forwards OOM-killed a 128 Mi container that sustained 200 req/s of 64 KiB ones, because a 4 MiB batch holds ~17 MiB of live heap while in flight. The kill is paid fleet-wide — every data plane on the cell loses control polls — while rejecting a forward costs that batch one pass of forwarding lag: the at-least-once protocol re-reads the agent's own store on the next pass, so no sample is lost.
-
-Prefer:
-
-Forwarded batches can consume much more memory after decoding than their wire size suggests.
-
-In testing, a 4 MiB batch used approximately 17 MiB of live heap while being processed. At 10 requests per second, these batches OOM-killed a manager in a 128 MiB container. By comparison, the same container handled 200 requests per second of 64 KiB batches.
-
-An OOM kill interrupts the manager for every data plane in the cell. Shedding an individual forwarding request has a smaller impact: temporarily rejected data is read from the agent’s store again on its next forwarding pass.
-```
 
 # Golang
 
