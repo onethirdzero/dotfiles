@@ -158,6 +158,10 @@ This helps in identifying potential issues and ensures that the overall architec
 - Always make memory requests match memory limits.
 - Prefer not to set CPU limits, to avoid CPU throttling.
 
+## Alerts
+
+- If there is a proposed/existing runbook for the alert, leave possible root causes out of the alert message.
+
 # Documentation
 
 - Prefer not to include numbers that are based on configuration which may change in the future. Word it in a way that is
