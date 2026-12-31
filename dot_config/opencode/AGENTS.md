@@ -115,6 +115,11 @@ If a PR is stacked against another PR, or is being stacked against, make sure bo
 
 Do not include any details that are internal to an implementation plan - ie. not committed to Git.
 
+## PR descriptions
+
+- If there are enough moving parts in a change, include an ASCII diagram in the PR description to give a visual
+overview.
+
 ## Implementation
 
 - Always try to split the plan up into chunks that can be Git committed, where every commit builds and passes tests, and
