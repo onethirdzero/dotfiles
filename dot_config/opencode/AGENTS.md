@@ -130,6 +130,7 @@ is reasonably reviewable by a human.
   - Overall architecture doc, which includes a diagram where applicable
   - User guide
   - Runbook, if applicable
+- Always make doc changes in their own commit.
 - If a local implementation plan needs to span 2 workspaces, ensure that their split plans are linked to each other, so that
   any relevant changes that happen to either one is reflected in the other.
 
